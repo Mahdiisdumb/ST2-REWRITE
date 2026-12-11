@@ -8,40 +8,41 @@ Material:
   m_PrefabInternal: {fileID: 0}
   m_Name: Optimized Leaf Material_4
   m_Shader: {fileID: 10605, guid: 0000000000000000f000000000000000, type: 0}
-  m_ShaderKeywords:
+  m_ShaderKeywords: 
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
   stringTagMap: {}
   disabledShaderPasses: []
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
-      _BumpSpecMap:
-        m_Texture: {fileID: 2800000, guid: f9402e85e574606449acc822a2cfb316, type: 3}
+    - _BumpSpecMap:
+        m_Texture: {fileID: 2800000, guid: 013584ecce7ca32478cd8c854e7f80df, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
-      _MainTex:
-        m_Texture: {fileID: 2800000, guid: fcc50878f7146f442ad7862aa023df1a, type: 3}
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: 53d530bc21d2fe044a1b31a1c9ff6c9c, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
-      _ShadowTex:
-        m_Texture: {fileID: 2800000, guid: 9ac2fa797b4a40a47b0aec20fb83ca10, type: 3}
+    - _ShadowTex:
+        m_Texture: {fileID: 2800000, guid: 722d1890c8ee9674183f3742dafa9de9, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
-      _TranslucencyMap:
-        m_Texture: {fileID: 2800000, guid: efb34b720ba786947a46080cf9ecb6f0, type: 3}
+    - _TranslucencyMap:
+        m_Texture: {fileID: 2800000, guid: f10b09b509ef6514e84b8cfe1769081f, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Floats:
-      _Cutoff: 0.45
-      _ShadowOffsetScale: 1
-      _ShadowStrength: 0.8
-      _SquashAmount: 1
-      _TranslucencyViewDependency: 0.7
+    - _Cutoff: 0.45
+    - _ShadowOffsetScale: 1
+    - _ShadowStrength: 0.8
+    - _SquashAmount: 1
+    - _TranslucencyViewDependency: 0.7
     m_Colors:
-      _Color: {r: 1, g: 1, b: 1, a: 1}
-      _Scale: {r: 1, g: 1, b: 1, a: 1}
-      _TranslucencyColor: {r: 0.23880595, g: 0.20503016, b: 0.15860993, a: 1}
-      _TreeInstanceColor: {r: 1, g: 1, b: 1, a: 1}
-      _TreeInstanceScale: {r: 1, g: 1, b: 1, a: 1}
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _Scale: {r: 1, g: 1, b: 1, a: 1}
+    - _TranslucencyColor: {r: 0.23880595, g: 0.20503016, b: 0.15860993, a: 1}
+    - _TreeInstanceColor: {r: 1, g: 1, b: 1, a: 1}
+    - _TreeInstanceScale: {r: 1, g: 1, b: 1, a: 1}

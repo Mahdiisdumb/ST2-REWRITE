@@ -11,3 +11,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20b2ff862084fa5dae619c96b29b0bf2, type: 3}
   m_Name: PhotonServerSettings
   m_EditorClassIdentifier:
+  HostType: 1
+  ServerAddress: app-eu.exitgamescloud.com
+  ServerPort: 5055
+  AppID: de462f46-4aa4-42b1-a345-50df7a6fe778
+  PingCloudServersOnAwake: 0
+  RpcList:
+  - Marco
+  - Polo
+  - TaggedPlayer
+  - SetPosition
+  - Chat
+  - InstantiateRpc
+  - OnAwakeRPC
+  - DestroyRpc
+  - SendChatMessage
+  - CollectNow
+  - AttackNow
+  - IsVersus
+  - DestroyNPC
+  - DestoryNPC
+  - SetName
+  - GetURLS
+  DisableAutoOpenWizard: 0

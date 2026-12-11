@@ -1,6 +1,6 @@
 fileFormatVersion: 2
-guid: 14b3d175d09d06047861bd4822b7ead3
-timeCreated: 1790384750
+guid: 6e8fd383cc625b347ac495d20318c0dc
+timeCreated: 1790387897
 licenseType: Free
 TextureImporter:
   serializedVersion: 4
@@ -31,7 +31,7 @@ TextureImporter:
     filterMode: 1
     aniso: 1
     mipBias: 0
-    wrapMode: 1
+    wrapMode: 0
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50

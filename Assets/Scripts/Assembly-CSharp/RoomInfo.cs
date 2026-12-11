@@ -1,63 +1,121 @@
-using UnityEngine;
+using ExitGames.Client.Photon;
 
-public class RoomInfo : MonoBehaviour
+public class RoomInfo
 {
-	/*
-	Dummy class. This could have happened for several reasons:
+	private Hashtable customPropertiesField = new Hashtable();
 
-	1. No dll files were provided to AssetRipper.
+	protected byte maxPlayersField;
 
-		Unity asset bundles and serialized files do not contain script information to decompile.
-			* For Mono games, that information is contained in .NET dll files.
-			* For Il2Cpp games, that information is contained in compiled C++ assemblies and the global metadata.
-			
-		AssetRipper usually expects games to conform to a normal file structure for Unity games of that platform.
-		A unexpected file structure could cause AssetRipper to not find the required files.
+	protected bool openField = true;
 
-	2. Incorrect dll files were provided to AssetRipper.
+	protected bool visibleField = true;
 
-		Any of the following could cause this:
-			* Il2CppInterop assemblies
-			* Deobfuscated assemblies
-			* Older assemblies (compared to when the bundle was built)
-			* Newer assemblies (compared to when the bundle was built)
+	protected bool autoCleanUpField = PhotonNetwork.autoCleanUpPlayerObjects;
 
-		Note: Although assembly publicizing is bad, it alone cannot cause empty scripts. See: https://github.com/AssetRipper/AssetRipper/issues/653
+	protected string nameField;
 
-	3. Assembly Reconstruction has not been implemented.
+	public bool removedFromList { get; internal set; }
 
-		Asset bundles contain a small amount of information about the script content.
-		This information can be used to recover the serializable fields of a script.
+	public Hashtable customProperties
+	{
+		get
+		{
+			return customPropertiesField;
+		}
+	}
 
-		See: https://github.com/AssetRipper/AssetRipper/issues/655
+	public string name
+	{
+		get
+		{
+			return nameField;
+		}
+	}
 
-	4. This script is unnecessary.
+	public int playerCount { get; private set; }
 
-		If this script has no asset or script references, it can be deleted.
-		Be sure to resolve any compile errors before deleting because they can hide references.
+	public bool isLocalClientInside { get; set; }
 
-	5. Script Content Level 0
+	public byte maxPlayers
+	{
+		get
+		{
+			return maxPlayersField;
+		}
+	}
 
-		AssetRipper was set to not load any script information.
+	public bool open
+	{
+		get
+		{
+			return openField;
+		}
+	}
 
-	6. Cpp2IL failed to decompile Il2Cpp data
+	public bool visible
+	{
+		get
+		{
+			return visibleField;
+		}
+	}
 
-		If this happened, there will be errors in the AssetRipper.log indicating that it happened.
-		This is an upstream problem, and the AssetRipper developer has very little control over it.
-		Please post a GitHub issue at: https://github.com/SamboyCoding/Cpp2IL/issues
+	protected internal RoomInfo(string roomName, Hashtable properties)
+	{
+		CacheProperties(properties);
+		nameField = roomName;
+	}
 
-	7. An incorrect path was provided to AssetRipper.
+	public override bool Equals(object p)
+	{
+		Room room = p as Room;
+		return room != null && nameField.Equals(room.nameField);
+	}
 
-		This is characterized by "Mixed game structure has been found at" in the AssetRipper.log file.
-		AssetRipper expects games to conform to a normal file structure for Unity games of that platform.
-		An unexpected file structure could cause AssetRipper to not find the required files for script decompilation.
-		Generally, AssetRipper expects users to provide the root folder of the game. For example:
-			* Windows: the folder containing the game's .exe file
-			* Mac: the .app file/folder
-			* Linux: the folder containing the game's executable file
-			* Android: the apk file
-			* iOS: the ipa file
-			* Switch: the folder containing exefs and romfs
+	public override int GetHashCode()
+	{
+		return nameField.GetHashCode();
+	}
 
-	*/
+	public override string ToString()
+	{
+		return string.Format("Room: '{0}' visible: {1} open: {2} max: {3} count: {4}\ncustomProps: {5}", nameField, visibleField, openField, maxPlayersField, playerCount, customPropertiesField.ToStringFull());
+	}
+
+	protected internal void CacheProperties(Hashtable propertiesToCache)
+	{
+		if (propertiesToCache == null || propertiesToCache.Count == 0 || customPropertiesField.Equals(propertiesToCache))
+		{
+			return;
+		}
+		if (propertiesToCache.ContainsKey((byte)251))
+		{
+			removedFromList = (bool)propertiesToCache[(byte)251];
+			if (removedFromList)
+			{
+				return;
+			}
+		}
+		if (propertiesToCache.ContainsKey(byte.MaxValue))
+		{
+			maxPlayersField = (byte)propertiesToCache[byte.MaxValue];
+		}
+		if (propertiesToCache.ContainsKey((byte)253))
+		{
+			openField = (bool)propertiesToCache[(byte)253];
+		}
+		if (propertiesToCache.ContainsKey((byte)254))
+		{
+			visibleField = (bool)propertiesToCache[(byte)254];
+		}
+		if (propertiesToCache.ContainsKey((byte)252))
+		{
+			playerCount = (byte)propertiesToCache[(byte)252];
+		}
+		if (propertiesToCache.ContainsKey((byte)249))
+		{
+			autoCleanUpField = (bool)propertiesToCache[(byte)249];
+		}
+		customPropertiesField.MergeStringKeys(propertiesToCache);
+	}
 }

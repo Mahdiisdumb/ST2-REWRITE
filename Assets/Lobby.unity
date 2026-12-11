@@ -75,7 +75,7 @@ LightmapSettings:
     m_PVRFilteringAtrousColorSigma: 1
     m_PVRFilteringAtrousNormalSigma: 1
     m_PVRFilteringAtrousPositionSigma: 1
-  m_LightingDataAsset: {fileID: 112000000, guid: 398ee51c4704acb42b4c408432abc31e, type: 2}
+  m_LightingDataAsset: {fileID: 112000000, guid: 154a8ba624169754e918a0e0df94f324, type: 2}
   m_ShadowMaskMode: 2
 --- !u!1 &1
 GameObject:
@@ -178,3 +178,32 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2828fb1a80f12239d83baab3e823f2e2, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  guiSKin: {fileID: 0}
+  blackScreen: {fileID: 2800000, guid: f2c83a19fea582340ae804d6ef4a3250, type: 3}
+  top: {fileID: 2800000, guid: 119f138cd3ca15a479b28555285e3c01, type: 3}
+  bottom: {fileID: 2800000, guid: b4806e8075eb20e408b2d28b76046a29, type: 3}
+  maxplayers2: 0
+  roundDuration: 600
+  allMaps:
+  - mapName: Teletubby Secret Lair
+    mapPreview: {fileID: 2800000, guid: cf145070d89384f458db9c1e2e06c546, type: 3}
+  - mapName: Teletubby Secret Center
+    mapPreview: {fileID: 2800000, guid: 12c6899e35816264e87aa350681009a7, type: 3}
+  - mapName: Teletubby Land (Night)
+    mapPreview: {fileID: 2800000, guid: 4e52c2c6f43f38643991b171e86c0e10, type: 3}
+  - mapName: Teletubby Land (Day)
+    mapPreview: {fileID: 2800000, guid: fd3395fab5c640e40a139c46649c15d7, type: 3}
+  - mapName: Satellite Station
+    mapPreview: {fileID: 2800000, guid: 520b73f38c3145540970781e33277b50, type: 3}
+  - mapName: Teletubby Lake
+    mapPreview: {fileID: 2800000, guid: 2ba653c2e7f2dba4dad1ad315e607e9e, type: 3}
+  - mapName: Teletubby Outskirts
+    mapPreview: {fileID: 2800000, guid: 4fee1479cde360d45aa70843e6613e7a, type: 3}
+  - mapName: Teletubby Training Maze
+    mapPreview: {fileID: 2800000, guid: 5966bbe011aded34c92a8f19616ea47f, type: 3}
+  - mapName: TubbyCraft
+    mapPreview: {fileID: 2800000, guid: 17f0568dead43064a85ab883200cdf33, type: 3}
+  - mapName: Slendytubbies (Classic)
+    mapPreview: {fileID: 2800000, guid: 74193bd0080500b449f5d2e182f6288b, type: 3}
+  totplayers: 25
+  maxPlayers: 6

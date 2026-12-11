@@ -50,7 +50,7 @@ MeshRenderer:
   m_LightProbeUsage: 0
   m_ReflectionProbeUsage: 1
   m_Materials:
-  - {fileID: 2100000, guid: fe6d27dddbb0ce943b61c48821345304, type: 2}
+  - {fileID: 2100000, guid: 8801e2a1649a46d46968c5ccdfd05e9f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

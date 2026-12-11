@@ -1,63 +1,234 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using CodeStage.AntiCheat.ObscuredTypes;
+using Photon;
 using UnityEngine;
 
-public class MultiplayerChat : MonoBehaviour
+public class MultiplayerChat : Photon.MonoBehaviour
 {
-	/*
-	Dummy class. This could have happened for several reasons:
+	[StructLayout(LayoutKind.Sequential, Size = 1)]
+	public struct ChatData
+	{
+		public string name { get; set; }
 
-	1. No dll files were provided to AssetRipper.
+		public string text { get; set; }
 
-		Unity asset bundles and serialized files do not contain script information to decompile.
-			* For Mono games, that information is contained in .NET dll files.
-			* For Il2Cpp games, that information is contained in compiled C++ assemblies and the global metadata.
-			
-		AssetRipper usually expects games to conform to a normal file structure for Unity games of that platform.
-		A unexpected file structure could cause AssetRipper to not find the required files.
+		public Color color { get; set; }
 
-	2. Incorrect dll files were provided to AssetRipper.
+		public float timer { get; set; }
 
-		Any of the following could cause this:
-			* Il2CppInterop assemblies
-			* Deobfuscated assemblies
-			* Older assemblies (compared to when the bundle was built)
-			* Newer assemblies (compared to when the bundle was built)
+		public ChatData(string string1, string string2, Color color1, float timer1)
+		{
+			name = string1;
+			text = string2;
+			color = color1;
+			timer = timer1;
+		}
+	}
 
-		Note: Although assembly publicizing is bad, it alone cannot cause empty scripts. See: https://github.com/AssetRipper/AssetRipper/issues/653
+	public static MultiplayerChat SP;
 
-	3. Assembly Reconstruction has not been implemented.
+	public List<ChatData> messages = new List<ChatData>();
 
-		Asset bundles contain a small amount of information about the script content.
-		This information can be used to recover the serializable fields of a script.
+	private bool disablechat;
 
-		See: https://github.com/AssetRipper/AssetRipper/issues/655
+	private int chatHeight = 300;
 
-	4. This script is unnecessary.
+	private Vector2 scrollPos = Vector2.zero;
 
-		If this script has no asset or script references, it can be deleted.
-		Be sure to resolve any compile errors before deleting because they can hide references.
+	[HideInInspector]
+	public string chatInput = string.Empty;
 
-	5. Script Content Level 0
+	[HideInInspector]
+	public bool isChatting;
 
-		AssetRipper was set to not load any script information.
+	public GUIStyle chatStyle;
 
-	6. Cpp2IL failed to decompile Il2Cpp data
+	private string playerName = "Player";
 
-		If this happened, there will be errors in the AssetRipper.log indicating that it happened.
-		This is an upstream problem, and the AssetRipper developer has very little control over it.
-		Please post a GitHub issue at: https://github.com/SamboyCoding/Cpp2IL/issues
+	private void Awake()
+	{
+		SP = this;
+		if (PhotonNetwork.offlineMode)
+		{
+			disablechat = true;
+		}
+		if (ObscuredPrefs.GetString("PlayerType") == string.Empty)
+		{
+			playerName = ObscuredPrefs.GetString("PlayerName");
+		}
+		else
+		{
+			playerName = ObscuredPrefs.GetString("ZWName");
+		}
+	}
 
-	7. An incorrect path was provided to AssetRipper.
+	private void Update()
+	{
+		chatInput = chatInput.Replace("<", string.Empty);
+		for (int i = 0; i < messages.Count; i++)
+		{
+			ChatData chatData = messages[i];
+			chatData.timer -= Time.deltaTime;
+			if (chatData.timer > 0f)
+			{
+				messages[i] = new ChatData(chatData.name, chatData.text, chatData.color, chatData.timer);
+			}
+			else
+			{
+				messages.RemoveAt(i);
+			}
+		}
+	}
 
-		This is characterized by "Mixed game structure has been found at" in the AssetRipper.log file.
-		AssetRipper expects games to conform to a normal file structure for Unity games of that platform.
-		An unexpected file structure could cause AssetRipper to not find the required files for script decompilation.
-		Generally, AssetRipper expects users to provide the root folder of the game. For example:
-			* Windows: the folder containing the game's .exe file
-			* Mac: the .app file/folder
-			* Linux: the folder containing the game's executable file
-			* Android: the apk file
-			* iOS: the ipa file
-			* Switch: the folder containing exefs and romfs
+	private void OnGUI()
+	{
+		GUILayout.BeginArea(new Rect(5f, Screen.height - 35, Screen.width, 30f));
+		if (isChatting)
+		{
+			GUI.FocusControl("ChatField");
+			GUI.SetNextControlName("ChatField");
+			GUILayout.BeginHorizontal("box", GUILayout.Width(400f));
+			GUI.color = Color.red;
+			GUILayout.Label("Say: ", chatStyle);
+			GUILayout.Space(5f);
+			GUI.color = Color.white;
+			chatInput = GUILayout.TextField(chatInput, chatStyle, GUILayout.Width(400f));
+			GUILayout.EndHorizontal();
+		}
+		else
+		{
+			GUI.FocusControl(string.Empty);
+		}
+		GUILayout.EndArea();
+		if (Event.current.type == EventType.KeyDown && Event.current.keyCode == KeyCode.T && !isChatting && !disablechat)
+		{
+			isChatting = true;
+			StartCoroutine(ClearChat());
+		}
+		if (Event.current.type == EventType.KeyDown && Event.current.character == '\n')
+		{
+			isChatting = false;
+			SendChat(PhotonTargets.All);
+		}
+		GUILayout.BeginArea(new Rect(5f, Screen.height - chatHeight - 50, Screen.width, chatHeight + 10));
+		scrollPos = GUILayout.BeginScrollView(scrollPos);
+		GUI.color = Color.white;
+		GUILayout.FlexibleSpace();
+		for (int i = 0; i < messages.Count; i++)
+		{
+			GUILayout.BeginHorizontal("box", GUILayout.Width(10f));
+			GUI.color = messages[i].color;
+			GUILayout.Label(messages[i].name, chatStyle);
+			GUILayout.Space(5f);
+			GUI.color = Color.white;
+			GUILayout.Label(messages[i].text, chatStyle);
+			GUILayout.EndHorizontal();
+		}
+		GUILayout.EndScrollView();
+		GUILayout.EndArea();
+	}
 
-	*/
+	private void SendChat(PhotonTargets target)
+	{
+		if (chatInput != string.Empty)
+		{
+			string text = string.Empty;
+			string text2 = string.Empty;
+			string text3 = ObscuredPrefs.GetString("PlayerType");
+			if (text3 == "2")
+			{
+				text = "<color=green>";
+				text2 = "</color>";
+			}
+			if (text3 == "3")
+			{
+				text = "<color=cyan>";
+				text2 = "</color>";
+			}
+			if (text3 == "4")
+			{
+				text = "<color=red>";
+				text2 = "</color>";
+			}
+			if (text3 == "5")
+			{
+				text = "<color=grey>";
+				text2 = "</color>";
+			}
+			if (text3 == "6")
+			{
+				text = "<color=cyan>";
+				text2 = "</color>";
+			}
+			if (text3 == "7")
+			{
+				text = "<color=grey>";
+				text2 = "</color>";
+			}
+			if (text3 == "8")
+			{
+				text = "<color=red>";
+				text2 = "</color>";
+			}
+			if (text3 == "9")
+			{
+				text = "<color=yellow>";
+				text2 = "</color>";
+			}
+			if (text3 == "10")
+			{
+				text = "<color=blue>";
+				text2 = "</color>";
+			}
+			string text4 = playerName;
+			if (text4.Contains("<"))
+			{
+				text4 = playerName.Replace("<", string.Empty);
+			}
+			text4 = text + text4 + text2;
+			string text5 = " " + chatInput;
+			base.photonView.RPC("SendChatMessage", target, text5, text4);
+			chatInput = string.Empty;
+		}
+	}
+
+	[RPC]
+	private void SendChatMessage(string text, string theName, PhotonMessageInfo info)
+	{
+		AddMessage(" " + theName + ":", text);
+	}
+
+	private void AddMessage(string name, string text)
+	{
+		Color grey = Color.grey;
+		SP.messages.Add(new ChatData(name, text, grey, 30f));
+		if (SP.messages.Count > 8)
+		{
+			SP.messages.RemoveAt(0);
+		}
+	}
+
+	private void OnLeftRoom()
+	{
+		messages.Clear();
+		base.enabled = false;
+	}
+
+	private void OnJoinedRoom()
+	{
+		base.enabled = true;
+	}
+
+	private void OnCreatedRoom()
+	{
+		base.enabled = true;
+	}
+
+	private IEnumerator ClearChat()
+	{
+		yield return new WaitForSeconds(0.01f);
+		chatInput = string.Empty;
+	}
 }

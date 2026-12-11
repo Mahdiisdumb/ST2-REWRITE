@@ -1,6 +1,6 @@
 fileFormatVersion: 2
-guid: be101d37e8f12c34bba7a1f5f0b22593
-timeCreated: 1790384758
+guid: 352085b5595d1a74aaf460e9d43d227e
+timeCreated: 1790387905
 licenseType: Free
 TrueTypeFontImporter:
   serializedVersion: 4
@@ -14,7 +14,7 @@ TrueTypeFontImporter:
   fontNames:
   - eurofurence light
   fallbackFontReferences:
-  - {fileID: 12800000, guid: f4f40252ad3f7c9478f18710d157ed75, type: 3}
+  - {fileID: 12800000, guid: 9b5f8b888b7444b429aa7e4d9636f88e, type: 3}
   customCharacters:
   fontRenderingMode: 0
   output:

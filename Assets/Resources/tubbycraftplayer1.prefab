@@ -534,9 +534,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 1709254077376921}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6158f98ce2641875c7ed285913faa064, type: 3}
+  m_Script: {fileID: 11500000, guid: 3d9b65fe7bd5351b35eeedcc6a3770f6, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  axes: 1
+  sensitivityX: 15
+  sensitivityY: 0
+  minimumX: -360
+  maximumX: 360
+  minimumY: 0
+  maximumY: 0
 --- !u!114 &114946936116752871
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -545,9 +552,57 @@ MonoBehaviour:
   m_GameObject: {fileID: 1709254077376921}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 73aa644da081d07c4de55b8186b5076f, type: 3}
+  m_Script: {fileID: 11500000, guid: 27d2203ebe409353c4fd3ca589248f24, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  canControl: 1
+  useFixedUpdate: 1
+  movement:
+    maxForwardSpeed: 6
+    maxSidewaysSpeed: 6
+    maxBackwardsSpeed: 6
+    slopeSpeedMultiplier:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 2
+        time: -90
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+      - serializedVersion: 2
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+      - serializedVersion: 2
+        time: 90
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    maxGroundAcceleration: 20
+    maxAirAcceleration: 15
+    gravity: 20
+    maxFallSpeed: 20
+  jumping:
+    enabled: 1
+    baseHeight: 1
+    extraHeight: 1
+    perpAmount: 0
+    steepPerpAmount: 0.5
+  movingPlatform:
+    enabled: 1
+    movementTransfer: 2
+  sliding:
+    enabled: 1
+    slidingSpeed: 10
+    sidewaysControl: 1
+    speedControl: 0.4
 --- !u!114 &114711914853252429
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -556,7 +611,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1709254077376921}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 153a492a2e3459618392a694f34c16f2, type: 3}
+  m_Script: {fileID: 11500000, guid: e42776e1c024a716c06d59b64284f5df, type: 3}
   m_Name:
   m_EditorClassIdentifier:
 --- !u!114 &114918264173551851
@@ -570,6 +625,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 30645ccdf6672ba6119d10da5050b2ec, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  bobbingFreq: 1.8
+  bobbingRatio: 0.12
 --- !u!114 &114587397909062814
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -578,9 +635,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 1709254077376921}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ae2bb47349eea45d2cf6178c5d6daf91, type: 3}
+  m_Script: {fileID: 11500000, guid: b2ccedc14713b6f50f1408bfb892fc46, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  speed: 6
+  walkspeed: 6
+  runspeed: 12
 --- !u!114 &114875609422105747
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -592,6 +652,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc67b665b4e5b747d36b0b41abbeee16, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  remoteObjectsToDeactivate:
+  - {fileID: 1025901758691103}
+  - {fileID: 1002669891404536}
+  remoteScriptsToDeactivate:
+  - {fileID: 114642988549198181}
+  - {fileID: 114946936116752871}
+  - {fileID: 114711914853252429}
+  - {fileID: 114918264173551851}
+  - {fileID: 114587397909062814}
+  localObjectsToDeactivate: []
+  localScriptsToDeactivate: []
 --- !u!114 &114371939378208658
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -603,6 +674,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbc57f5a7a2407cb7f003832c688bfd8, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  subId: 0
+  ownerId: 0
+  group: 0
+  prefixBackup: -1
+  observed: {fileID: 114875609422105747}
+  synchronization: 1
+  onSerializeTransformOption: 3
+  onSerializeRigidBodyOption: 2
+  instantiationId: -1
 --- !u!33 &33694121525821480
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -653,6 +733,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e10bc85f04bdcb84312b6385442db0ff, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  attack: 0
+  isattacking: 0
+  textobj: {fileID: 132561126880652180}
+  model: {fileID: 4672306508523268}
+  walk: run
+  idle: idle
+  oldpos: {x: 0, y: 0, z: 0}
 --- !u!114 &114733206282342372
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -664,6 +751,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5988331adca52c5bd27bf7c34d2eb91f, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  players: []
+  show: 1
+  freeze: 0
 --- !u!114 &114217368724061974
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -712,12 +802,12 @@ Animation:
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1730242686860875}
   m_Enabled: 1
-  m_Animation: {fileID: 7400000, guid: e5a1fe1ada1f48d4a87b3c478d315a26, type: 2}
+  m_Animation: {fileID: 7400000, guid: ff6e8c6cc8d1dc845a04ff73f92931be, type: 2}
   m_Animations:
-  - {fileID: 7400000, guid: 7296f981793595348b7e9d87fbb0e13f, type: 2}
-  - {fileID: 7400000, guid: e5a1fe1ada1f48d4a87b3c478d315a26, type: 2}
-  - {fileID: 7400000, guid: deee9bf792e0be94693724ae5e8cf859, type: 2}
-  - {fileID: 7400000, guid: 9254e166928d0c147a365b04eff47a76, type: 2}
+  - {fileID: 7400000, guid: 534de1d03641dcd45bdd2d016dd78a11, type: 2}
+  - {fileID: 7400000, guid: ff6e8c6cc8d1dc845a04ff73f92931be, type: 2}
+  - {fileID: 7400000, guid: 2715ad8c7d5a8914d8d3c6f51cb48459, type: 2}
+  - {fileID: 7400000, guid: 327ee0b8cfd17684ab4f6d32f8fa33b2, type: 2}
   m_WrapMode: 0
   m_PlayAutomatically: 1
   m_AnimatePhysics: 0
@@ -760,6 +850,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6f659da735b07f131e3357b11820017, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  deathobj: {fileID: 4703437598541787, guid: ea64707c08a80114b9019b62331f0343, type: 2}
 --- !u!4 &4518489005915545
 Transform:
   m_ObjectHideFlags: 0
@@ -806,7 +897,7 @@ MeshFilter:
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1703437598541787}
-  m_Mesh: {fileID: 4300000, guid: d08a0f23851067b41905e675aebd4846, type: 2}
+  m_Mesh: {fileID: 4300000, guid: 5ee1d16ad917d5e46ba65bcb8719a2ab, type: 2}
 --- !u!23 &23291844617409189
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -820,7 +911,7 @@ MeshRenderer:
   m_LightProbeUsage: 0
   m_ReflectionProbeUsage: 1
   m_Materials:
-  - {fileID: 2100000, guid: e067151d7386cbf40a9cc8f1711f0db8, type: 2}
+  - {fileID: 2100000, guid: def918f6eceb7fe45abb9bfa9c4a3a6d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -850,6 +941,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 53b16637fa30ba2a94a719802632876d, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  player: {fileID: 114371939378208658}
 --- !u!4 &4919942235722503
 Transform:
   m_ObjectHideFlags: 0
@@ -869,7 +961,7 @@ MeshFilter:
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1884547391421755}
-  m_Mesh: {fileID: 4300000, guid: 08826261cbe62424ab1495d39cf7904f, type: 2}
+  m_Mesh: {fileID: 4300000, guid: ff2ea3b51d976044db1c569a5bab646f, type: 2}
 --- !u!23 &23833703512093738
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -883,7 +975,7 @@ MeshRenderer:
   m_LightProbeUsage: 0
   m_ReflectionProbeUsage: 1
   m_Materials:
-  - {fileID: 2100000, guid: e067151d7386cbf40a9cc8f1711f0db8, type: 2}
+  - {fileID: 2100000, guid: def918f6eceb7fe45abb9bfa9c4a3a6d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -913,6 +1005,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 53b16637fa30ba2a94a719802632876d, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  player: {fileID: 114371939378208658}
 --- !u!4 &4719342369648492
 Transform:
   m_ObjectHideFlags: 0
@@ -932,7 +1025,7 @@ MeshFilter:
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1099118695303065}
-  m_Mesh: {fileID: 4300000, guid: b25ebd39074129e40a5b1ba39b0c9e0a, type: 2}
+  m_Mesh: {fileID: 4300000, guid: 31fc328ea25cc65478bf3339357574be, type: 2}
 --- !u!23 &23436073260064126
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -946,7 +1039,7 @@ MeshRenderer:
   m_LightProbeUsage: 0
   m_ReflectionProbeUsage: 1
   m_Materials:
-  - {fileID: 2100000, guid: 1e794094d8d2feb46af974d3c9e18a55, type: 2}
+  - {fileID: 2100000, guid: 409445d4f06df2f4b8c4cafe887a86f4, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -976,6 +1069,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 53b16637fa30ba2a94a719802632876d, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  player: {fileID: 114371939378208658}
 --- !u!4 &4801075752484240
 Transform:
   m_ObjectHideFlags: 0
@@ -1014,7 +1108,7 @@ MeshFilter:
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1061268324235159}
-  m_Mesh: {fileID: 4300000, guid: 75df3af690793034a919d60b8f191a6d, type: 2}
+  m_Mesh: {fileID: 4300000, guid: 180e213a3eab2e54a85d75625b0f4b86, type: 2}
 --- !u!23 &23571718729274231
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1028,7 +1122,7 @@ MeshRenderer:
   m_LightProbeUsage: 0
   m_ReflectionProbeUsage: 1
   m_Materials:
-  - {fileID: 2100000, guid: e067151d7386cbf40a9cc8f1711f0db8, type: 2}
+  - {fileID: 2100000, guid: def918f6eceb7fe45abb9bfa9c4a3a6d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1058,6 +1152,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 53b16637fa30ba2a94a719802632876d, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  player: {fileID: 114371939378208658}
 --- !u!4 &4477046003934300
 Transform:
   m_ObjectHideFlags: 0
@@ -1077,7 +1172,7 @@ MeshFilter:
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1587765826080250}
-  m_Mesh: {fileID: 4300000, guid: a4536df156664cf40871dbeb7e64a0b1, type: 2}
+  m_Mesh: {fileID: 4300000, guid: d2509105838db8b478af49f19c1d3ce2, type: 2}
 --- !u!23 &23722951815217645
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1091,9 +1186,9 @@ MeshRenderer:
   m_LightProbeUsage: 0
   m_ReflectionProbeUsage: 1
   m_Materials:
-  - {fileID: 2100000, guid: 7dab16f5899e0424b8dc6c6558396c42, type: 2}
-  - {fileID: 2100000, guid: 501c7aefe2536494a9be4c0aba7bac08, type: 2}
-  - {fileID: 2100000, guid: 501c7aefe2536494a9be4c0aba7bac08, type: 2}
+  - {fileID: 2100000, guid: 179fd11da9bfbe04aa48f2e483bfa73f, type: 2}
+  - {fileID: 2100000, guid: ab7a825f169f0084b9b2c70d82869189, type: 2}
+  - {fileID: 2100000, guid: ab7a825f169f0084b9b2c70d82869189, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1123,6 +1218,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 53b16637fa30ba2a94a719802632876d, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  player: {fileID: 114371939378208658}
 --- !u!4 &4215879266689626
 Transform:
   m_ObjectHideFlags: 0
@@ -1142,7 +1238,7 @@ MeshFilter:
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1709867586078768}
-  m_Mesh: {fileID: 4300000, guid: bf5a1b323098b95408b4367373e670ee, type: 2}
+  m_Mesh: {fileID: 4300000, guid: f79eaae3e00a11744883b9de2acb6634, type: 2}
 --- !u!23 &23043919389829319
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1156,7 +1252,7 @@ MeshRenderer:
   m_LightProbeUsage: 0
   m_ReflectionProbeUsage: 1
   m_Materials:
-  - {fileID: 2100000, guid: e067151d7386cbf40a9cc8f1711f0db8, type: 2}
+  - {fileID: 2100000, guid: def918f6eceb7fe45abb9bfa9c4a3a6d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1186,6 +1282,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 53b16637fa30ba2a94a719802632876d, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  player: {fileID: 114371939378208658}
 --- !u!4 &4094320201520353
 Transform:
   m_ObjectHideFlags: 0
@@ -1205,7 +1302,7 @@ MeshFilter:
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1044625135789424}
-  m_Mesh: {fileID: 4300000, guid: 2c4313448380f834fb8561e54c8aa29a, type: 2}
+  m_Mesh: {fileID: 4300000, guid: 16add8d3541f8da499549315ede3d5d2, type: 2}
 --- !u!23 &23572839542275309
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1219,7 +1316,7 @@ MeshRenderer:
   m_LightProbeUsage: 0
   m_ReflectionProbeUsage: 1
   m_Materials:
-  - {fileID: 2100000, guid: e067151d7386cbf40a9cc8f1711f0db8, type: 2}
+  - {fileID: 2100000, guid: def918f6eceb7fe45abb9bfa9c4a3a6d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1249,6 +1346,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 53b16637fa30ba2a94a719802632876d, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  player: {fileID: 114371939378208658}
 --- !u!4 &4384403120170545
 Transform:
   m_ObjectHideFlags: 0
@@ -1268,7 +1366,7 @@ MeshFilter:
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1589667821646929}
-  m_Mesh: {fileID: 4300000, guid: 3ae2e75564a33d046a2bc981d204def8, type: 2}
+  m_Mesh: {fileID: 4300000, guid: 01986d3c7baf312489d9a49e72790ab6, type: 2}
 --- !u!23 &23292246286975720
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1282,7 +1380,7 @@ MeshRenderer:
   m_LightProbeUsage: 0
   m_ReflectionProbeUsage: 1
   m_Materials:
-  - {fileID: 2100000, guid: e067151d7386cbf40a9cc8f1711f0db8, type: 2}
+  - {fileID: 2100000, guid: def918f6eceb7fe45abb9bfa9c4a3a6d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1312,6 +1410,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 53b16637fa30ba2a94a719802632876d, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  player: {fileID: 114371939378208658}
 --- !u!4 &4630643969539439
 Transform:
   m_ObjectHideFlags: 0
@@ -1331,7 +1430,7 @@ MeshFilter:
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1372920208702427}
-  m_Mesh: {fileID: 4300000, guid: 21658da50a26b3a48930b9ac10ca6105, type: 2}
+  m_Mesh: {fileID: 4300000, guid: 38fa9e51e936feb4284e26dd3c8eb093, type: 2}
 --- !u!23 &23574304967836189
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1345,7 +1444,7 @@ MeshRenderer:
   m_LightProbeUsage: 0
   m_ReflectionProbeUsage: 1
   m_Materials:
-  - {fileID: 2100000, guid: e067151d7386cbf40a9cc8f1711f0db8, type: 2}
+  - {fileID: 2100000, guid: def918f6eceb7fe45abb9bfa9c4a3a6d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1375,6 +1474,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 53b16637fa30ba2a94a719802632876d, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  player: {fileID: 114371939378208658}
 --- !u!4 &4393105877652414
 Transform:
   m_ObjectHideFlags: 0
@@ -1462,9 +1562,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 1985305603660343}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6158f98ce2641875c7ed285913faa064, type: 3}
+  m_Script: {fileID: 11500000, guid: 3d9b65fe7bd5351b35eeedcc6a3770f6, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  axes: 2
+  sensitivityX: 10
+  sensitivityY: 10
+  minimumX: 0
+  maximumX: 360
+  minimumY: -60
+  maximumY: 60
 --- !u!81 &81534704304255049
 AudioListener:
   m_ObjectHideFlags: 0
@@ -1480,9 +1587,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 1985305603660343}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 30cbb270ce98bdc9c841d7e5abe109ba, type: 3}
+  m_Script: {fileID: 11500000, guid: 9af3869f2a9545aab05a091b00480fba, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  threshhold: 0.25
+  intensity: 0.75
+  blurSize: 1
+  resolution: 0
+  blurIterations: 1
+  blurType: 0
+  fastBloomShader: {fileID: 4800000, guid: d0654c3228893c04083bae46b738344a, type: 3}
 --- !u!114 &114964469411310401
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1494,6 +1608,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a41ed15c2573a2ff733f9860d0a2287, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  shader: {fileID: 4800000, guid: 35df8598a79278e49bdddb08dc175ba9, type: 3}
+  radius: 3
+  darkness: 0.5
 --- !u!114 &114208575754630950
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1505,6 +1622,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 38c9f397be4e96f9c49e45cdad1c8176, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  shader: {fileID: 4800000, guid: 260e16b7a53a0b142a2de6e3beb7893a, type: 3}
+  amount: 0.2
+  multiplier: 1.5
 --- !u!114 &114431740505123533
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1516,6 +1636,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 70cb3f4cfb378aa3b0207c41ef0d7756, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  anaglyphMat: {fileID: 2100000, guid: 9015f2062cdb7bb48aa13887930dba97, type: 2}
+  enableKeys: 1
+  downEyeDistance: 111
+  upEyeDistance: 112
+  downFocalDistance: 107
+  upFocalDistance: 108
+  useProjectionMatrix: 0
 --- !u!114 &114356319167443197
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1527,6 +1654,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 06b6592a91d65e2787120e4a2817e5a6, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  anaglyphmode: 0
+  ovrmode: 0
+  ovr: {fileID: 4264357844037074}
+  camerastuff: {fileID: 4699617135816954}
 --- !u!114 &114976365255789935
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1538,6 +1669,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f79fda364d50c667d0a3037c4a57c356, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  shader: {fileID: 4800000, guid: b5304836606fefc4a964f090d00f7b4c, type: 3}
 --- !u!4 &4699617135816954
 Transform:
   m_ObjectHideFlags: 0
@@ -1577,6 +1709,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fdd3c972937308a2175d3257a240e085, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  ipd: 0.064
+  verticalFOV: 90
+  CameraRootPosition: {x: 0, y: 0, z: 0}
+  NeckPosition: {x: 0, y: 0, z: 0}
+  EyeCenterPosition: {x: 0, y: 0, z: 0.09}
+  UsePlayerEyeHeight: 0
+  FollowOrientation: {fileID: 4302127217294661}
+  TrackerRotatesY: 0
+  PortraitMode: 0
+  EnableOrientation: 1
+  PredictionOn: 1
+  CallInPreRender: 0
+  WireMode: 0
+  LensCorrection: 1
+  Chromatic: 0
+  backgroundColor: {r: 0, g: 0, b: 0, a: 1}
+  nearClipPlane: 0.15
+  farClipPlane: 1000
 --- !u!114 &114658330495870062
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1588,6 +1738,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 52578cb103cc9a4b58e6ed466e3574ea, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  InitialPredictionTime: 0.03
+  ResetTrackerOnLoad: 1
 --- !u!4 &4703931505913403
 Transform:
   m_ObjectHideFlags: 0
@@ -1655,6 +1807,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 848eec8813831ebb94b580eff120555c, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  NeckPosition: {x: 0, y: 0.6, z: 0}
+  EyePosition: {x: 0, y: 0.15, z: 0.09}
 --- !u!114 &114085275382694935
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1666,6 +1820,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8010aa1ce84e79eb007d5544b86e96d1, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  material: {fileID: 2100000, guid: 766184e192af3b4449787cfa2fc15ec4, type: 2}
+  _Center: {x: 0.5, y: 0.5}
+  _ScaleIn: {x: 1, y: 1}
+  _Scale: {x: 1, y: 1}
+  _HmdWarpParam: {x: 1, y: 0, z: 0, w: 0}
+  material_CA: {fileID: 2100000, guid: 371f32ab0ae568b418973b9307aa5f5e, type: 2}
+  _ChromaticAberration: {x: 0.996, y: 0.992, z: 1.014, w: 1.014}
 --- !u!114 &114231814100211528
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1674,9 +1835,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 1336590748365959}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 30cbb270ce98bdc9c841d7e5abe109ba, type: 3}
+  m_Script: {fileID: 11500000, guid: 9af3869f2a9545aab05a091b00480fba, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  threshhold: 0.25
+  intensity: 0.75
+  blurSize: 1
+  resolution: 0
+  blurIterations: 1
+  blurType: 0
+  fastBloomShader: {fileID: 4800000, guid: d0654c3228893c04083bae46b738344a, type: 3}
 --- !u!114 &114194081240383615
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1688,6 +1856,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a41ed15c2573a2ff733f9860d0a2287, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  shader: {fileID: 4800000, guid: 35df8598a79278e49bdddb08dc175ba9, type: 3}
+  radius: 3
+  darkness: 0.5
 --- !u!114 &114354824845356902
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1699,6 +1870,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 38c9f397be4e96f9c49e45cdad1c8176, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  shader: {fileID: 4800000, guid: 260e16b7a53a0b142a2de6e3beb7893a, type: 3}
+  amount: 0.2
+  multiplier: 1.5
 --- !u!114 &114770005084341472
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1710,6 +1884,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f79fda364d50c667d0a3037c4a57c356, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  shader: {fileID: 4800000, guid: b5304836606fefc4a964f090d00f7b4c, type: 3}
 --- !u!4 &4123703392571528
 Transform:
   m_ObjectHideFlags: 0
@@ -1785,6 +1960,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 848eec8813831ebb94b580eff120555c, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  NeckPosition: {x: 0, y: 0.6, z: 0}
+  EyePosition: {x: 0, y: 0.15, z: 0.09}
 --- !u!114 &114167524263268962
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1796,6 +1973,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8010aa1ce84e79eb007d5544b86e96d1, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  material: {fileID: 2100000, guid: 766184e192af3b4449787cfa2fc15ec4, type: 2}
+  _Center: {x: 0.5, y: 0.5}
+  _ScaleIn: {x: 1, y: 1}
+  _Scale: {x: 1, y: 1}
+  _HmdWarpParam: {x: 1, y: 0, z: 0, w: 0}
+  material_CA: {fileID: 2100000, guid: 371f32ab0ae568b418973b9307aa5f5e, type: 2}
+  _ChromaticAberration: {x: 0.996, y: 0.992, z: 1.014, w: 1.014}
 --- !u!114 &114641631609468814
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1804,9 +1988,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 1256069497284392}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 30cbb270ce98bdc9c841d7e5abe109ba, type: 3}
+  m_Script: {fileID: 11500000, guid: 9af3869f2a9545aab05a091b00480fba, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  threshhold: 0.25
+  intensity: 0.75
+  blurSize: 1
+  resolution: 0
+  blurIterations: 1
+  blurType: 0
+  fastBloomShader: {fileID: 4800000, guid: d0654c3228893c04083bae46b738344a, type: 3}
 --- !u!114 &114533803739292891
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1818,6 +2009,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a41ed15c2573a2ff733f9860d0a2287, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  shader: {fileID: 4800000, guid: 35df8598a79278e49bdddb08dc175ba9, type: 3}
+  radius: 3
+  darkness: 0.5
 --- !u!114 &114601984538237284
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1829,6 +2023,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 38c9f397be4e96f9c49e45cdad1c8176, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  shader: {fileID: 4800000, guid: 260e16b7a53a0b142a2de6e3beb7893a, type: 3}
+  amount: 0.2
+  multiplier: 1.5
 --- !u!114 &114785330607447594
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1840,6 +2037,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f79fda364d50c667d0a3037c4a57c356, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  shader: {fileID: 4800000, guid: b5304836606fefc4a964f090d00f7b4c, type: 3}
 --- !u!4 &4007513189690300
 Transform:
   m_ObjectHideFlags: 0
@@ -5453,7 +5651,7 @@ ParticleRenderer:
   m_LightProbeUsage: 0
   m_ReflectionProbeUsage: 1
   m_Materials:
-  - {fileID: 2100000, guid: 56f8b8bc3c324d14aa8a517548957636, type: 2}
+  - {fileID: 2100000, guid: 0021a1ff4af6a0846b086c70abc779de, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -5534,7 +5732,7 @@ GUIText:
   m_PixelOffset: {x: 0, y: 0}
   m_LineSpacing: 1
   m_TabSize: 4
-  m_Font: {fileID: 12800000, guid: e56b63a018ab0b245a33574e2aec0d00, type: 3}
+  m_Font: {fileID: 12800000, guid: 7929800b985b7724ab7071053c3e3327, type: 3}
   m_Material: {fileID: 0}
   m_FontSize: 20
   m_FontStyle: 1
@@ -5554,6 +5752,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa57af40b0a0bfa4352ef02114252964, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  spanish: atacar
 --- !u!1001 &100100000
 Prefab:
   serializedVersion: 2

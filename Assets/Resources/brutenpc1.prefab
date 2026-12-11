@@ -1811,6 +1811,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 40c91dc5121b96dd3e24e9ad285444e8, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  isskintubby: 0
+  target: {fileID: 0}
+  agent: {fileID: 195167524263268962}
+  walkspeed: 3.5
+  runspeed: 8
+  model: {fileID: 4240571728440943}
+  chase: 0
+  attack: 0
 --- !u!114 &114533803739292891
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1822,6 +1830,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d1f1e37ecb7b3d80ce13c5bf5ca18a36, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  searchTag: Player
+  taggedGameObjects: []
+  curdis: 12
+  newdis: 255
+  detectsound: {fileID: 4969505138979683}
+  attackradius: 2
+  scanFrequency: 1
+  target: {fileID: 0}
 --- !u!136 &136601984538237284
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -1846,6 +1862,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbc57f5a7a2407cb7f003832c688bfd8, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  subId: 0
+  ownerId: 0
+  group: 0
+  prefixBackup: -1
+  observed: {fileID: 114007513189690300}
+  synchronization: 1
+  onSerializeTransformOption: 3
+  onSerializeRigidBodyOption: 2
+  instantiationId: -1
 --- !u!114 &114007513189690300
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1857,6 +1882,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc67b665b4e5b747d36b0b41abbeee16, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  remoteObjectsToDeactivate: []
+  remoteScriptsToDeactivate: []
+  localObjectsToDeactivate: []
+  localScriptsToDeactivate: []
 --- !u!82 &82690175861776792
 AudioSource:
   serializedVersion: 4
@@ -1866,7 +1895,7 @@ AudioSource:
   m_GameObject: {fileID: 1709254077376921}
   m_Enabled: 1
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: a50d0b4aefaa97344b8994a938c6ad81, type: 2}
+  m_audioClip: {fileID: 8300000, guid: aa365416bd15b9348867c21fe8e96f20, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -1959,7 +1988,7 @@ AudioSource:
   m_GameObject: {fileID: 1730242686860875}
   m_Enabled: 1
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: 9738a09ba0e79c6439e517a47acb707a, type: 2}
+  m_audioClip: {fileID: 8300000, guid: 7d585c6f006cc534faed5b6c663ecca7, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -2078,12 +2107,12 @@ Animation:
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1724804207875695}
   m_Enabled: 1
-  m_Animation: {fileID: 7400000, guid: 6783be6e76ff8084ca38f49c07dc29b5, type: 2}
+  m_Animation: {fileID: 7400000, guid: 2fd8572e7322be440ab526b6c55570c1, type: 2}
   m_Animations:
-  - {fileID: 7400000, guid: baa12c1626aff6c458c4930d3c242525, type: 2}
-  - {fileID: 7400000, guid: 6783be6e76ff8084ca38f49c07dc29b5, type: 2}
-  - {fileID: 7400000, guid: 691e4aa6a35661840a77729f8ae29d55, type: 2}
-  - {fileID: 7400000, guid: 5b8d9c5d3dd2078479fda7595abf3088, type: 2}
+  - {fileID: 7400000, guid: 5f0f2afab0f275e498f8238d64be1182, type: 2}
+  - {fileID: 7400000, guid: 2fd8572e7322be440ab526b6c55570c1, type: 2}
+  - {fileID: 7400000, guid: 6e4312fbd1379a44c9db7d52514d279d, type: 2}
+  - {fileID: 7400000, guid: 9b8e48a51cffadf4f85e2678c5a8ac1b, type: 2}
   m_WrapMode: 0
   m_PlayAutomatically: 1
   m_AnimatePhysics: 0
@@ -3599,6 +3628,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6f659da735b07f131e3357b11820017, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  deathobj: {fileID: 4703437598541787, guid: ea64707c08a80114b9019b62331f0343, type: 2}
 --- !u!54 &54329075794784248
 Rigidbody:
   serializedVersion: 2
@@ -3667,7 +3697,7 @@ SkinnedMeshRenderer:
   m_LightProbeUsage: 0
   m_ReflectionProbeUsage: 1
   m_Materials:
-  - {fileID: 2100000, guid: 7ffc0690476cf3c4e94eaad661a4730d, type: 2}
+  - {fileID: 2100000, guid: c9e9152a28f5bef49976834574ff9931, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -3689,7 +3719,7 @@ SkinnedMeshRenderer:
   m_Quality: 0
   m_UpdateWhenOffscreen: 0
   m_SkinnedMotionVectors: 1
-  m_Mesh: {fileID: 4300000, guid: cce42c480a639f641b47030c1ab8f718, type: 2}
+  m_Mesh: {fileID: 4300000, guid: 1a832e35a19864e498222e19a2ab71b6, type: 2}
   m_Bones:
   - {fileID: 4641204913154593}
   - {fileID: 4067212629291419}

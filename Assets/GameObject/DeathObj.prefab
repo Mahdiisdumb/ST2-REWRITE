@@ -101,6 +101,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f66d50c6f15bf1edb7abc502e027239c, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  deadtext: {fileID: 4161607090078389}
+  normalcam: {fileID: 4099118695303065}
+  ovrcam: {fileID: 4372920208702427}
 --- !u!4 &4099118695303065
 Transform:
   m_ObjectHideFlags: 0
@@ -182,6 +185,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ae1894ae3f0da0e0622188b4bec0577, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  TestingBloodAmount: 0.1
+  EdgeSharpness: 1
+  minAlpha: 0.4
+  maxAlpha: 1
+  distortion: 0.2
+  autoFadeOut: 0
+  autoFadeOutAbsReduc: 0.05
+  autoFadeOutRelReduc: 0.5
+  updateSpeed: 20
+  Image: {fileID: 2800000, guid: 9d2228e3950c0ee409fd1c001d4787d5, type: 3}
+  Normals: {fileID: 2800000, guid: ecd32bc9fbbc09940a91b1490be41537, type: 3}
+  Shader: {fileID: 4800000, guid: 0e1efd2c5a51e804cb13f66b150da601, type: 3}
 --- !u!114 &114589667821646929
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -193,6 +208,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d75f534edf429b6906d8e46afa99576c, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  maxHP: 100
+  damageBloodAmount: 3
+  maxBloodIndication: 0.5
+  recoverSpeed: 0
 --- !u!4 &4372920208702427
 Transform:
   m_ObjectHideFlags: 0
@@ -274,6 +293,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ae1894ae3f0da0e0622188b4bec0577, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  TestingBloodAmount: 0.1
+  EdgeSharpness: 1
+  minAlpha: 0.4
+  maxAlpha: 1
+  distortion: 0.2
+  autoFadeOut: 0
+  autoFadeOutAbsReduc: 0.05
+  autoFadeOutRelReduc: 0.5
+  updateSpeed: 20
+  Image: {fileID: 2800000, guid: 9d2228e3950c0ee409fd1c001d4787d5, type: 3}
+  Normals: {fileID: 2800000, guid: ecd32bc9fbbc09940a91b1490be41537, type: 3}
+  Shader: {fileID: 4800000, guid: 0e1efd2c5a51e804cb13f66b150da601, type: 3}
 --- !u!114 &114256069497284392
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -285,6 +316,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d75f534edf429b6906d8e46afa99576c, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  maxHP: 100
+  damageBloodAmount: 3
+  maxBloodIndication: 0.5
+  recoverSpeed: 0
 --- !u!4 &4161607090078389
 Transform:
   m_ObjectHideFlags: 0
@@ -312,7 +347,7 @@ GUIText:
   m_PixelOffset: {x: 0, y: 0}
   m_LineSpacing: 1
   m_TabSize: 4
-  m_Font: {fileID: 12800000, guid: 535829f9b9ddc6e4ba25aade8089b2b5, type: 3}
+  m_Font: {fileID: 12800000, guid: a48e7ead5e852af4780279e8fe916e37, type: 3}
   m_Material: {fileID: 0}
   m_FontSize: 25
   m_FontStyle: 0

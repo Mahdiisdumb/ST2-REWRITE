@@ -18,11 +18,11 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
       _BumpMap:
-        m_Texture: {fileID: 2800000, guid: 3401afe3eb9fc2e4986357f7d8272fa0, type: 3}
+        m_Texture: {fileID: 2800000, guid: e73fa84f807a6264994429c6fe2bcb74, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _MainTex:
-        m_Texture: {fileID: 2800000, guid: 68f57b31d9f97164dae009daf10a4536, type: 3}
+        m_Texture: {fileID: 2800000, guid: 3bb4362ad7322d34da404a324625ab87, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Floats:

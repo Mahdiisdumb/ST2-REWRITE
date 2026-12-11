@@ -1,13 +1,12 @@
 fileFormatVersion: 2
 guid: c99d616c7c4edc481543f9cfb6f9250b
-timeCreated: 1790384758
+timeCreated: 1790447227
 licenseType: Free
 MonoImporter:
   serializedVersion: 2
-  name:
   defaultReferences: []
   executionOrder: 0
-  icon: {fileID: 0}
-  userData:
-  assetBundleName:
-  assetBundleVariant:
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

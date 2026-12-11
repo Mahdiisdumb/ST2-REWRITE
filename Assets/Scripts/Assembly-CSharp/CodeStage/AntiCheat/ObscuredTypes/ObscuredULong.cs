@@ -1,66 +1,190 @@
+using System;
+using CodeStage.AntiCheat.Detectors;
 using UnityEngine;
 
 namespace CodeStage.AntiCheat.ObscuredTypes
 {
-	public class ObscuredULong : MonoBehaviour
+	[Serializable]
+	public struct ObscuredULong : IEquatable<ObscuredULong>, IFormattable
 	{
-		/*
-		Dummy class. This could have happened for several reasons:
+		private static ulong cryptoKey = 444443uL;
 
-		1. No dll files were provided to AssetRipper.
+		private ulong currentCryptoKey;
 
-			Unity asset bundles and serialized files do not contain script information to decompile.
-				* For Mono games, that information is contained in .NET dll files.
-				* For Il2Cpp games, that information is contained in compiled C++ assemblies and the global metadata.
-				
-			AssetRipper usually expects games to conform to a normal file structure for Unity games of that platform.
-			A unexpected file structure could cause AssetRipper to not find the required files.
+		private ulong hiddenValue;
 
-		2. Incorrect dll files were provided to AssetRipper.
+		private ulong fakeValue;
 
-			Any of the following could cause this:
-				* Il2CppInterop assemblies
-				* Deobfuscated assemblies
-				* Older assemblies (compared to when the bundle was built)
-				* Newer assemblies (compared to when the bundle was built)
+		private bool inited;
 
-			Note: Although assembly publicizing is bad, it alone cannot cause empty scripts. See: https://github.com/AssetRipper/AssetRipper/issues/653
+		private ObscuredULong(ulong value)
+		{
+			currentCryptoKey = cryptoKey;
+			hiddenValue = value;
+			fakeValue = 0uL;
+			inited = true;
+		}
 
-		3. Assembly Reconstruction has not been implemented.
+		public static void SetNewCryptoKey(ulong newKey)
+		{
+			cryptoKey = newKey;
+		}
 
-			Asset bundles contain a small amount of information about the script content.
-			This information can be used to recover the serializable fields of a script.
+		public static ulong Encrypt(ulong value)
+		{
+			return Encrypt(value, 0uL);
+		}
 
-			See: https://github.com/AssetRipper/AssetRipper/issues/655
-	
-		4. This script is unnecessary.
+		public static ulong Decrypt(ulong value)
+		{
+			return Decrypt(value, 0uL);
+		}
 
-			If this script has no asset or script references, it can be deleted.
-			Be sure to resolve any compile errors before deleting because they can hide references.
+		public static ulong Encrypt(ulong value, ulong key)
+		{
+			if (key == 0)
+			{
+				return value ^ cryptoKey;
+			}
+			return value ^ key;
+		}
 
-		5. Script Content Level 0
+		public static ulong Decrypt(ulong value, ulong key)
+		{
+			if (key == 0)
+			{
+				return value ^ cryptoKey;
+			}
+			return value ^ key;
+		}
 
-			AssetRipper was set to not load any script information.
+		public void ApplyNewCryptoKey()
+		{
+			if (currentCryptoKey != cryptoKey)
+			{
+				hiddenValue = Encrypt(InternalDecrypt(), cryptoKey);
+				currentCryptoKey = cryptoKey;
+			}
+		}
 
-		6. Cpp2IL failed to decompile Il2Cpp data
+		public void RandomizeCryptoKey()
+		{
+			ulong value = InternalDecrypt();
+			currentCryptoKey = (ulong)UnityEngine.Random.Range(1, int.MaxValue);
+			hiddenValue = Encrypt(value, currentCryptoKey);
+		}
 
-			If this happened, there will be errors in the AssetRipper.log indicating that it happened.
-			This is an upstream problem, and the AssetRipper developer has very little control over it.
-			Please post a GitHub issue at: https://github.com/SamboyCoding/Cpp2IL/issues
+		public ulong GetEncrypted()
+		{
+			ApplyNewCryptoKey();
+			return hiddenValue;
+		}
 
-		7. An incorrect path was provided to AssetRipper.
+		public void SetEncrypted(ulong encrypted)
+		{
+			inited = true;
+			hiddenValue = encrypted;
+			if (ObscuredCheatingDetector.IsRunning)
+			{
+				fakeValue = InternalDecrypt();
+			}
+		}
 
-			This is characterized by "Mixed game structure has been found at" in the AssetRipper.log file.
-			AssetRipper expects games to conform to a normal file structure for Unity games of that platform.
-			An unexpected file structure could cause AssetRipper to not find the required files for script decompilation.
-			Generally, AssetRipper expects users to provide the root folder of the game. For example:
-				* Windows: the folder containing the game's .exe file
-				* Mac: the .app file/folder
-				* Linux: the folder containing the game's executable file
-				* Android: the apk file
-				* iOS: the ipa file
-				* Switch: the folder containing exefs and romfs
+		private ulong InternalDecrypt()
+		{
+			if (!inited)
+			{
+				currentCryptoKey = cryptoKey;
+				hiddenValue = Encrypt(0uL);
+				fakeValue = 0uL;
+				inited = true;
+			}
+			ulong num = Decrypt(hiddenValue, currentCryptoKey);
+			if (ObscuredCheatingDetector.IsRunning && fakeValue != 0 && num != fakeValue)
+			{
+				ObscuredCheatingDetector.Instance.OnCheatingDetected();
+			}
+			return num;
+		}
 
-		*/
+		public static implicit operator ObscuredULong(ulong value)
+		{
+			ObscuredULong result = new ObscuredULong(Encrypt(value));
+			if (ObscuredCheatingDetector.IsRunning)
+			{
+				result.fakeValue = value;
+			}
+			return result;
+		}
+
+		public static implicit operator ulong(ObscuredULong value)
+		{
+			return value.InternalDecrypt();
+		}
+
+		public static ObscuredULong operator ++(ObscuredULong input)
+		{
+			ulong value = input.InternalDecrypt() + 1;
+			input.hiddenValue = Encrypt(value, input.currentCryptoKey);
+			if (ObscuredCheatingDetector.IsRunning)
+			{
+				input.fakeValue = value;
+			}
+			return input;
+		}
+
+		public static ObscuredULong operator --(ObscuredULong input)
+		{
+			ulong value = input.InternalDecrypt() - 1;
+			input.hiddenValue = Encrypt(value, input.currentCryptoKey);
+			if (ObscuredCheatingDetector.IsRunning)
+			{
+				input.fakeValue = value;
+			}
+			return input;
+		}
+
+		public override bool Equals(object obj)
+		{
+			if (!(obj is ObscuredULong))
+			{
+				return false;
+			}
+			return Equals((ObscuredULong)obj);
+		}
+
+		public bool Equals(ObscuredULong obj)
+		{
+			if (currentCryptoKey == obj.currentCryptoKey)
+			{
+				return hiddenValue == obj.hiddenValue;
+			}
+			return Decrypt(hiddenValue, currentCryptoKey) == Decrypt(obj.hiddenValue, obj.currentCryptoKey);
+		}
+
+		public override int GetHashCode()
+		{
+			return InternalDecrypt().GetHashCode();
+		}
+
+		public override string ToString()
+		{
+			return InternalDecrypt().ToString();
+		}
+
+		public string ToString(string format)
+		{
+			return InternalDecrypt().ToString(format);
+		}
+
+		public string ToString(IFormatProvider provider)
+		{
+			return InternalDecrypt().ToString(provider);
+		}
+
+		public string ToString(string format, IFormatProvider provider)
+		{
+			return InternalDecrypt().ToString(format, provider);
+		}
 	}
 }

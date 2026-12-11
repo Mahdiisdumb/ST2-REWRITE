@@ -1,63 +1,97 @@
+using ExitGames.Client.Photon;
 using UnityEngine;
 
-public class CustomTypes : MonoBehaviour
+internal static class CustomTypes
 {
-	/*
-	Dummy class. This could have happened for several reasons:
+	internal static void Register()
+	{
+		PhotonPeer.RegisterType(typeof(Vector2), 87, SerializeVector2, DeserializeVector2);
+		PhotonPeer.RegisterType(typeof(Vector3), 86, SerializeVector3, DeserializeVector3);
+		PhotonPeer.RegisterType(typeof(Quaternion), 81, SerializeQuaternion, DeserializeQuaternion);
+		PhotonPeer.RegisterType(typeof(PhotonPlayer), 80, SerializePhotonPlayer, DeserializePhotonPlayer);
+	}
 
-	1. No dll files were provided to AssetRipper.
+	private static byte[] SerializeVector3(object customobject)
+	{
+		Vector3 vector = (Vector3)customobject;
+		int targetOffset = 0;
+		byte[] array = new byte[12];
+		Protocol.Serialize(vector.x, array, ref targetOffset);
+		Protocol.Serialize(vector.y, array, ref targetOffset);
+		Protocol.Serialize(vector.z, array, ref targetOffset);
+		return array;
+	}
 
-		Unity asset bundles and serialized files do not contain script information to decompile.
-			* For Mono games, that information is contained in .NET dll files.
-			* For Il2Cpp games, that information is contained in compiled C++ assemblies and the global metadata.
-			
-		AssetRipper usually expects games to conform to a normal file structure for Unity games of that platform.
-		A unexpected file structure could cause AssetRipper to not find the required files.
+	private static object DeserializeVector3(byte[] bytes)
+	{
+		Vector3 vector = default(Vector3);
+		int offset = 0;
+		Protocol.Deserialize(out vector.x, bytes, ref offset);
+		Protocol.Deserialize(out vector.y, bytes, ref offset);
+		Protocol.Deserialize(out vector.z, bytes, ref offset);
+		return vector;
+	}
 
-	2. Incorrect dll files were provided to AssetRipper.
+	private static byte[] SerializeVector2(object customobject)
+	{
+		Vector2 vector = (Vector2)customobject;
+		byte[] array = new byte[8];
+		int targetOffset = 0;
+		Protocol.Serialize(vector.x, array, ref targetOffset);
+		Protocol.Serialize(vector.y, array, ref targetOffset);
+		return array;
+	}
 
-		Any of the following could cause this:
-			* Il2CppInterop assemblies
-			* Deobfuscated assemblies
-			* Older assemblies (compared to when the bundle was built)
-			* Newer assemblies (compared to when the bundle was built)
+	private static object DeserializeVector2(byte[] bytes)
+	{
+		Vector2 vector = default(Vector2);
+		int offset = 0;
+		Protocol.Deserialize(out vector.x, bytes, ref offset);
+		Protocol.Deserialize(out vector.y, bytes, ref offset);
+		return vector;
+	}
 
-		Note: Although assembly publicizing is bad, it alone cannot cause empty scripts. See: https://github.com/AssetRipper/AssetRipper/issues/653
+	private static byte[] SerializeQuaternion(object obj)
+	{
+		Quaternion quaternion = (Quaternion)obj;
+		byte[] array = new byte[16];
+		int targetOffset = 0;
+		Protocol.Serialize(quaternion.w, array, ref targetOffset);
+		Protocol.Serialize(quaternion.x, array, ref targetOffset);
+		Protocol.Serialize(quaternion.y, array, ref targetOffset);
+		Protocol.Serialize(quaternion.z, array, ref targetOffset);
+		return array;
+	}
 
-	3. Assembly Reconstruction has not been implemented.
+	private static object DeserializeQuaternion(byte[] bytes)
+	{
+		Quaternion quaternion = default(Quaternion);
+		int offset = 0;
+		Protocol.Deserialize(out quaternion.w, bytes, ref offset);
+		Protocol.Deserialize(out quaternion.x, bytes, ref offset);
+		Protocol.Deserialize(out quaternion.y, bytes, ref offset);
+		Protocol.Deserialize(out quaternion.z, bytes, ref offset);
+		return quaternion;
+	}
 
-		Asset bundles contain a small amount of information about the script content.
-		This information can be used to recover the serializable fields of a script.
+	private static byte[] SerializePhotonPlayer(object customobject)
+	{
+		int iD = ((PhotonPlayer)customobject).ID;
+		byte[] array = new byte[4];
+		int targetOffset = 0;
+		Protocol.Serialize(iD, array, ref targetOffset);
+		return array;
+	}
 
-		See: https://github.com/AssetRipper/AssetRipper/issues/655
-
-	4. This script is unnecessary.
-
-		If this script has no asset or script references, it can be deleted.
-		Be sure to resolve any compile errors before deleting because they can hide references.
-
-	5. Script Content Level 0
-
-		AssetRipper was set to not load any script information.
-
-	6. Cpp2IL failed to decompile Il2Cpp data
-
-		If this happened, there will be errors in the AssetRipper.log indicating that it happened.
-		This is an upstream problem, and the AssetRipper developer has very little control over it.
-		Please post a GitHub issue at: https://github.com/SamboyCoding/Cpp2IL/issues
-
-	7. An incorrect path was provided to AssetRipper.
-
-		This is characterized by "Mixed game structure has been found at" in the AssetRipper.log file.
-		AssetRipper expects games to conform to a normal file structure for Unity games of that platform.
-		An unexpected file structure could cause AssetRipper to not find the required files for script decompilation.
-		Generally, AssetRipper expects users to provide the root folder of the game. For example:
-			* Windows: the folder containing the game's .exe file
-			* Mac: the .app file/folder
-			* Linux: the folder containing the game's executable file
-			* Android: the apk file
-			* iOS: the ipa file
-			* Switch: the folder containing exefs and romfs
-
-	*/
+	private static object DeserializePhotonPlayer(byte[] bytes)
+	{
+		int offset = 0;
+		int value;
+		Protocol.Deserialize(out value, bytes, ref offset);
+		if (PhotonNetwork.networkingPeer.mActors.ContainsKey(value))
+		{
+			return PhotonNetwork.networkingPeer.mActors[value];
+		}
+		return null;
+	}
 }

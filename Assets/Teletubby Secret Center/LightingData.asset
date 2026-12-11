@@ -48,18 +48,6 @@ LightingDataAsset:
     m_TerrainChunks: []
   m_EnlightenSceneMappingRendererIDs: []
   m_Lights:
-  - targetObject: 1958
-    targetPrefab: 0
-  - targetObject: 1959
-    targetPrefab: 0
-  - targetObject: 1960
-    targetPrefab: 0
-  - targetObject: 1961
-    targetPrefab: 0
-  - targetObject: 1962
-    targetPrefab: 0
-  - targetObject: 1963
-    targetPrefab: 0
   - targetObject: 1964
     targetPrefab: 0
   - targetObject: 1965
@@ -457,6 +445,18 @@ LightingDataAsset:
   - targetObject: 2161
     targetPrefab: 0
   - targetObject: 2162
+    targetPrefab: 0
+  - targetObject: 2163
+    targetPrefab: 0
+  - targetObject: 2164
+    targetPrefab: 0
+  - targetObject: 2165
+    targetPrefab: 0
+  - targetObject: 2166
+    targetPrefab: 0
+  - targetObject: 2167
+    targetPrefab: 0
+  - targetObject: 2168
     targetPrefab: 0
   m_LightBakingOutputs:
   - probeOcclusionLightIndex: -1

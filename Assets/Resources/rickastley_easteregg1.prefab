@@ -1003,10 +1003,10 @@ Animation:
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1709254077376921}
   m_Enabled: 1
-  m_Animation: {fileID: 7400000, guid: 7801793091a245441830ca51fc9f5f44, type: 2}
+  m_Animation: {fileID: 7400000, guid: 2e0021ecee8777f4fb369cdc2bec4971, type: 2}
   m_Animations:
-  - {fileID: 7400000, guid: d46c8d2aa27a67248b664b6eaeb82971, type: 2}
-  - {fileID: 7400000, guid: 7801793091a245441830ca51fc9f5f44, type: 2}
+  - {fileID: 7400000, guid: 28f7d50d1d540d741bb7a27f7bad1a86, type: 2}
+  - {fileID: 7400000, guid: 2e0021ecee8777f4fb369cdc2bec4971, type: 2}
   m_WrapMode: 0
   m_PlayAutomatically: 1
   m_AnimatePhysics: 0
@@ -1020,7 +1020,7 @@ AudioSource:
   m_GameObject: {fileID: 1709254077376921}
   m_Enabled: 1
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: 83ffe9c835366f54f9c67b473b48f80b, type: 2}
+  m_audioClip: {fileID: 8300000, guid: 2da002c3b76d21d44bf17ec4a81ae354, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -1102,6 +1102,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbc57f5a7a2407cb7f003832c688bfd8, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  subId: 0
+  ownerId: 0
+  group: 0
+  prefixBackup: -1
+  observed: {fileID: 4581786255902400}
+  synchronization: 1
+  onSerializeTransformOption: 4
+  onSerializeRigidBodyOption: 2
+  instantiationId: 0
 --- !u!4 &4924050743934937
 Transform:
   m_ObjectHideFlags: 0
@@ -2009,7 +2018,7 @@ SkinnedMeshRenderer:
   m_LightProbeUsage: 0
   m_ReflectionProbeUsage: 1
   m_Materials:
-  - {fileID: 2100000, guid: a1e9b5c6e97c04141a926fb5f7d4672c, type: 2}
+  - {fileID: 2100000, guid: 2f4f7c02f24d2e543a420b786e55a0b5, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2031,7 +2040,7 @@ SkinnedMeshRenderer:
   m_Quality: 0
   m_UpdateWhenOffscreen: 0
   m_SkinnedMotionVectors: 1
-  m_Mesh: {fileID: 4300000, guid: 2e5d06235486cc143ba1d96ec55742c7, type: 2}
+  m_Mesh: {fileID: 4300000, guid: a2c6aa10322acde4da83d5b12b42300e, type: 2}
   m_Bones:
   - {fileID: 4328299215684997}
   - {fileID: 4924050743934937}

@@ -75,7 +75,7 @@ LightmapSettings:
     m_PVRFilteringAtrousColorSigma: 1
     m_PVRFilteringAtrousNormalSigma: 1
     m_PVRFilteringAtrousPositionSigma: 1
-  m_LightingDataAsset: {fileID: 112000000, guid: 626d06ded4bccc445b92e1680f117e03, type: 2}
+  m_LightingDataAsset: {fileID: 112000000, guid: 7e3729a2db38fab42992d955f7730da7, type: 2}
   m_ShadowMaskMode: 2
 --- !u!1 &1
 GameObject:
@@ -263,7 +263,7 @@ GUITexture:
   m_PrefabInternal: {fileID: 0}
   m_GameObject: {fileID: 2}
   m_Enabled: 1
-  m_Texture: {fileID: 2800000, guid: 718322f74ffd9ce4ea1f511296daaa8d, type: 3}
+  m_Texture: {fileID: 2800000, guid: 760f86639637b284780cc3325dbf01f0, type: 3}
   m_Color: {r: 0.5, g: 0.5, b: 0.5, a: 0.5}
   m_PixelInset:
     serializedVersion: 2
@@ -283,13 +283,13 @@ GUIText:
   m_PrefabInternal: {fileID: 0}
   m_GameObject: {fileID: 1}
   m_Enabled: 1
-  m_Text: "\nCongradulations, You collected ALL\nteletubby custards"
+  m_Text: "\nCongradulations, You collected ALL \r\nteletubby custards"
   m_Anchor: 1
   m_Alignment: 1
   m_PixelOffset: {x: 0, y: 0}
   m_LineSpacing: 1
   m_TabSize: 4
-  m_Font: {fileID: 12800000, guid: 535829f9b9ddc6e4ba25aade8089b2b5, type: 3}
+  m_Font: {fileID: 12800000, guid: a48e7ead5e852af4780279e8fe916e37, type: 3}
   m_Material: {fileID: 0}
   m_FontSize: 26
   m_FontStyle: 0
@@ -312,7 +312,7 @@ GUIText:
   m_PixelOffset: {x: 0, y: 0}
   m_LineSpacing: 1
   m_TabSize: 4
-  m_Font: {fileID: 12800000, guid: c603e369f08aba44995750b464156987, type: 3}
+  m_Font: {fileID: 12800000, guid: 7b2880ec97073c241a94b7f83f107c76, type: 3}
   m_Material: {fileID: 0}
   m_FontSize: 10
   m_FontStyle: 0
@@ -332,6 +332,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa57af40b0a0bfa4352ef02114252964, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  spanish: "Felicidades,\r\nconseguiste todas las tubipapillas"
 --- !u!114 &19
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -354,3 +355,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa57af40b0a0bfa4352ef02114252964, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  spanish: Presiona Escape Para Continuar

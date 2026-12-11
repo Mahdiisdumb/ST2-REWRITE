@@ -1,63 +1,139 @@
+using System.Collections;
+using Photon;
 using UnityEngine;
+using UnityEngine.AI;
 
-public class SlendyTankMovement : MonoBehaviour
+public class SlendyTankMovement : Photon.MonoBehaviour
 {
-	/*
-	Dummy class. This could have happened for several reasons:
+	public bool isskintubby;
 
-	1. No dll files were provided to AssetRipper.
+	public Transform target;
 
-		Unity asset bundles and serialized files do not contain script information to decompile.
-			* For Mono games, that information is contained in .NET dll files.
-			* For Il2Cpp games, that information is contained in compiled C++ assemblies and the global metadata.
-			
-		AssetRipper usually expects games to conform to a normal file structure for Unity games of that platform.
-		A unexpected file structure could cause AssetRipper to not find the required files.
+	public NavMeshAgent agent;
 
-	2. Incorrect dll files were provided to AssetRipper.
+	public float walkspeed = 6f;
 
-		Any of the following could cause this:
-			* Il2CppInterop assemblies
-			* Deobfuscated assemblies
-			* Older assemblies (compared to when the bundle was built)
-			* Newer assemblies (compared to when the bundle was built)
+	public float runspeed = 12f;
 
-		Note: Although assembly publicizing is bad, it alone cannot cause empty scripts. See: https://github.com/AssetRipper/AssetRipper/issues/653
+	public Transform model;
 
-	3. Assembly Reconstruction has not been implemented.
+	public bool chase;
 
-		Asset bundles contain a small amount of information about the script content.
-		This information can be used to recover the serializable fields of a script.
+	public bool attack;
 
-		See: https://github.com/AssetRipper/AssetRipper/issues/655
+	private bool isattacking;
 
-	4. This script is unnecessary.
+	private Vector3 oldpos;
 
-		If this script has no asset or script references, it can be deleted.
-		Be sure to resolve any compile errors before deleting because they can hide references.
+	private void Awake()
+	{
+		agent = GetComponent<NavMeshAgent>();
+		oldpos = base.transform.position;
+	}
 
-	5. Script Content Level 0
+	private void Start()
+	{
+		if (PhotonNetwork.isMasterClient && GameObject.Find("Mechanics").GetComponent<Mechanics>().isversus)
+		{
+			base.photonView.RPC("DestoryNPC", PhotonTargets.AllBuffered);
+		}
+	}
 
-		AssetRipper was set to not load any script information.
+	private void Update()
+	{
+		if (oldpos != base.transform.position)
+		{
+			if (chase)
+			{
+				if (!attack)
+				{
+					if (!isskintubby)
+					{
+						model.GetComponent<Animation>().Play("run");
+					}
+					else
+					{
+						model.GetComponent<Animation>().Play("skintubby_moving");
+						model.GetComponent<Animation>()["skintubby_moving"].speed = 3f;
+					}
+					agent.speed = runspeed;
+				}
+			}
+			else if (!attack)
+			{
+				if (!isskintubby)
+				{
+					model.GetComponent<Animation>().Play("walk");
+				}
+				else
+				{
+					model.GetComponent<Animation>().Play("skintubby_moving");
+					model.GetComponent<Animation>()["skintubby_moving"].speed = 1f;
+				}
+				agent.speed = walkspeed;
+			}
+		}
+		else if (!attack)
+		{
+			if (!isskintubby)
+			{
+				model.GetComponent<Animation>().Play("idle");
+			}
+			else
+			{
+				model.GetComponent<Animation>().Play("skintubby_idle");
+				model.GetComponent<Animation>()["skintubby_idle"].speed = 1f;
+			}
+		}
+		if (chase)
+		{
+			if (!attack)
+			{
+				target = base.gameObject.GetComponent<FindPlayers>().target.transform;
+				if (base.photonView.isMine)
+				{
+					agent.SetDestination(target.position);
+				}
+			}
+		}
+		else
+		{
+			target = base.gameObject.GetComponent<FindPlayers>().target.transform;
+			if (base.photonView.isMine)
+			{
+				agent.SetDestination(target.gameObject.GetComponent<NearestCustard>().target.transform.position);
+			}
+		}
+		if (attack && !isattacking)
+		{
+			StartCoroutine(AttackNow());
+		}
+		if (base.photonView.isMine)
+		{
+			GetComponent<NavMeshAgent>().enabled = true;
+		}
+		else
+		{
+			GetComponent<NavMeshAgent>().enabled = false;
+		}
+		oldpos = base.transform.position;
+	}
 
-	6. Cpp2IL failed to decompile Il2Cpp data
+	private IEnumerator AttackNow()
+	{
+		base.transform.LookAt(target.position);
+		isattacking = true;
+		agent.enabled = false;
+		model.GetComponent<Animation>().Play("attack");
+		yield return new WaitForSeconds(2f);
+		attack = false;
+		isattacking = false;
+		agent.enabled = true;
+	}
 
-		If this happened, there will be errors in the AssetRipper.log indicating that it happened.
-		This is an upstream problem, and the AssetRipper developer has very little control over it.
-		Please post a GitHub issue at: https://github.com/SamboyCoding/Cpp2IL/issues
-
-	7. An incorrect path was provided to AssetRipper.
-
-		This is characterized by "Mixed game structure has been found at" in the AssetRipper.log file.
-		AssetRipper expects games to conform to a normal file structure for Unity games of that platform.
-		An unexpected file structure could cause AssetRipper to not find the required files for script decompilation.
-		Generally, AssetRipper expects users to provide the root folder of the game. For example:
-			* Windows: the folder containing the game's .exe file
-			* Mac: the .app file/folder
-			* Linux: the folder containing the game's executable file
-			* Android: the apk file
-			* iOS: the ipa file
-			* Switch: the folder containing exefs and romfs
-
-	*/
+	[RPC]
+	private void DestoryNPC()
+	{
+		Object.Destroy(base.gameObject);
+	}
 }

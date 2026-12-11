@@ -48,7 +48,7 @@ LightingDataAsset:
     m_TerrainChunks: []
   m_EnlightenSceneMappingRendererIDs: []
   m_Lights:
-  - targetObject: 9495
+  - targetObject: 9503
     targetPrefab: 0
   m_LightBakingOutputs:
   - probeOcclusionLightIndex: -1

@@ -113,7 +113,7 @@ AudioSource:
   m_GameObject: {fileID: 1709254077376921}
   m_Enabled: 1
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: 58ebb47f84338e943bda60e70e1b82ee, type: 2}
+  m_audioClip: {fileID: 8300000, guid: e15ecd528d0fdf24ea22b99ff2db9eae, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -195,6 +195,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbc57f5a7a2407cb7f003832c688bfd8, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  subId: 0
+  ownerId: 0
+  group: 0
+  prefixBackup: -1
+  observed: {fileID: 4884547391421755}
+  synchronization: 1
+  onSerializeTransformOption: 3
+  onSerializeRigidBodyOption: 2
+  instantiationId: 0
 --- !u!4 &4061268324235159
 Transform:
   m_ObjectHideFlags: 0
@@ -279,7 +288,7 @@ ParticleRenderer:
   m_LightProbeUsage: 0
   m_ReflectionProbeUsage: 1
   m_Materials:
-  - {fileID: 2100000, guid: fd1d2db9a47bb12409b8580cdc9adb4d, type: 2}
+  - {fileID: 2100000, guid: 335e0ccaf11873e40bd29e8d6f592ff2, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -391,7 +400,7 @@ ParticleRenderer:
   m_LightProbeUsage: 0
   m_ReflectionProbeUsage: 1
   m_Materials:
-  - {fileID: 2100000, guid: 0c64d2e47b13b08479e034bb95a9d658, type: 2}
+  - {fileID: 2100000, guid: 0c8ea294a7831384d981b4413ef4866c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -551,7 +560,7 @@ ParticleRenderer:
   m_LightProbeUsage: 0
   m_ReflectionProbeUsage: 1
   m_Materials:
-  - {fileID: 2100000, guid: 87fa2cd2da701be478ca68ea7a14f4d9, type: 2}
+  - {fileID: 2100000, guid: 8003d2434844edd41a93497cb62212d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

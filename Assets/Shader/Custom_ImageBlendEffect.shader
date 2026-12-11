@@ -1,11 +1,8 @@
 Shader "Custom/ImageBlendEffect" {
 	Properties {
-		_MainTex ("Base", 2D) = "white" {}
-		_BlendTex ("Image", 2D) = "white" {}
+		_MainTex ("Base", 2D) = "" {}
+		_BlendTex ("Image", 2D) = "" {}
 		_BumpMap ("Normalmap", 2D) = "bump" {}
-		_BlendAmount ("Blend Amount", Float) = 0.5
-		_EdgeSharpness ("Edge Sharpness", Float) = 1
-		_Distortion ("Distortion", Float) = 0.1
 	}
 	//DummyShaderTextExporter
 	SubShader{

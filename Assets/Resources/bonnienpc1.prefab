@@ -791,6 +791,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 40c91dc5121b96dd3e24e9ad285444e8, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  isskintubby: 0
+  target: {fileID: 0}
+  agent: {fileID: 195841364053301648}
+  walkspeed: 3
+  runspeed: 12
+  model: {fileID: 4719342369648492}
+  chase: 0
+  attack: 0
 --- !u!114 &114291844617409189
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -802,6 +810,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d1f1e37ecb7b3d80ce13c5bf5ca18a36, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  searchTag: Player
+  taggedGameObjects: []
+  curdis: 10
+  newdis: 255
+  detectsound: {fileID: 4833703512093738}
+  attackradius: 2
+  scanFrequency: 1
+  target: {fileID: 0}
 --- !u!136 &136344419225485095
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -826,6 +842,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbc57f5a7a2407cb7f003832c688bfd8, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  subId: 0
+  ownerId: 0
+  group: 0
+  prefixBackup: -1
+  observed: {fileID: 114107629493147155}
+  synchronization: 1
+  onSerializeTransformOption: 3
+  onSerializeRigidBodyOption: 2
+  instantiationId: 0
 --- !u!114 &114107629493147155
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -837,6 +862,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc67b665b4e5b747d36b0b41abbeee16, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  remoteObjectsToDeactivate: []
+  remoteScriptsToDeactivate: []
+  localObjectsToDeactivate: []
+  localScriptsToDeactivate: []
 --- !u!4 &4833703512093738
 Transform:
   m_ObjectHideFlags: 0
@@ -859,7 +888,7 @@ AudioSource:
   m_GameObject: {fileID: 1730242686860875}
   m_Enabled: 1
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: 01415c70e4a493e47b7e7a94822a55c7, type: 2}
+  m_audioClip: {fileID: 8300000, guid: 83b8f26f6ab2d7448a8f95b341b0873b, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 0.5
   m_Pitch: 0.4
@@ -954,13 +983,13 @@ Animation:
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1724804207875695}
   m_Enabled: 1
-  m_Animation: {fileID: 7400000, guid: f0bfee027a23a2648b4b6128bdbf6450, type: 2}
+  m_Animation: {fileID: 7400000, guid: ef28101682c6fa2408d357b82897abab, type: 2}
   m_Animations:
-  - {fileID: 7400000, guid: f0bfee027a23a2648b4b6128bdbf6450, type: 2}
-  - {fileID: 7400000, guid: 602c05079f684ee46b385824ff8312c7, type: 2}
-  - {fileID: 7400000, guid: 63b9e20b670c97d4ea2eb07b70288c30, type: 2}
-  - {fileID: 7400000, guid: e2151256b53f4034892c5d50e36848bb, type: 2}
-  - {fileID: 7400000, guid: cfb86e00945379242b2f42ab93000c4b, type: 2}
+  - {fileID: 7400000, guid: ef28101682c6fa2408d357b82897abab, type: 2}
+  - {fileID: 7400000, guid: f92956bc351bae147a4be5756c7591b7, type: 2}
+  - {fileID: 7400000, guid: b24791cd46bc0814a88616f5d6055459, type: 2}
+  - {fileID: 7400000, guid: 24b1b013b8e4af54b8b5c80e001d8969, type: 2}
+  - {fileID: 7400000, guid: 7f0fc470694fedb41a957d5280168b73, type: 2}
   m_WrapMode: 0
   m_PlayAutomatically: 1
   m_AnimatePhysics: 0
@@ -1019,13 +1048,13 @@ SkinnedMeshRenderer:
   m_LightProbeUsage: 0
   m_ReflectionProbeUsage: 1
   m_Materials:
-  - {fileID: 2100000, guid: ee25a7ce2bd5aa543a615311bb9a0ef5, type: 2}
-  - {fileID: 2100000, guid: b7aace1e64c1c9043a45191b008223f8, type: 2}
-  - {fileID: 2100000, guid: eb67dfc950a56c44b86b25ed2fc86b4e, type: 2}
-  - {fileID: 2100000, guid: ef0a0d378ba4f44409b6f584ff9f0eb5, type: 2}
-  - {fileID: 2100000, guid: def3602abb174b2429f33347f8e48828, type: 2}
-  - {fileID: 2100000, guid: 6dcb139deb21aeb4f939a580e4a7d5a4, type: 2}
-  - {fileID: 2100000, guid: 6d0ba2605e938ba40bc2e849a27e4ed9, type: 2}
+  - {fileID: 2100000, guid: afb1b26678055a744b0b1320b999f98b, type: 2}
+  - {fileID: 2100000, guid: bf2b8e8d069be3f4ca44a379849d628f, type: 2}
+  - {fileID: 2100000, guid: 583db097a178a1743ab19c5b95c122a3, type: 2}
+  - {fileID: 2100000, guid: 84667898f6b676049b2587300f09ad10, type: 2}
+  - {fileID: 2100000, guid: d6d9c94b89db417418c36dc0cb2a3531, type: 2}
+  - {fileID: 2100000, guid: e012fcbd94f899844a19cf051a619e8b, type: 2}
+  - {fileID: 2100000, guid: c9b113b7661d3fc478198d893cb5a7ed, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1047,7 +1076,7 @@ SkinnedMeshRenderer:
   m_Quality: 0
   m_UpdateWhenOffscreen: 0
   m_SkinnedMotionVectors: 1
-  m_Mesh: {fileID: 4300000, guid: 74f75af6a83a5d74a939930e4aa4608c, type: 2}
+  m_Mesh: {fileID: 4300000, guid: a3e6a317aea9c36469b030444da1263b, type: 2}
   m_Bones:
   - {fileID: 4397768327470545}
   - {fileID: 4534704304255049}
@@ -1678,6 +1707,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6f659da735b07f131e3357b11820017, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  deathobj: {fileID: 4703437598541787, guid: ea64707c08a80114b9019b62331f0343, type: 2}
 --- !u!1001 &100100000
 Prefab:
   serializedVersion: 2

@@ -1,63 +1,80 @@
 using UnityEngine;
 
+[ExecuteInEditMode]
+[AddComponentMenu("Image Effects/BloodOverlay")]
 public class BleedBehavior : MonoBehaviour
 {
-	/*
-	Dummy class. This could have happened for several reasons:
+	public static float BloodAmount;
 
-	1. No dll files were provided to AssetRipper.
+	public float TestingBloodAmount = 0.5f;
 
-		Unity asset bundles and serialized files do not contain script information to decompile.
-			* For Mono games, that information is contained in .NET dll files.
-			* For Il2Cpp games, that information is contained in compiled C++ assemblies and the global metadata.
-			
-		AssetRipper usually expects games to conform to a normal file structure for Unity games of that platform.
-		A unexpected file structure could cause AssetRipper to not find the required files.
+	public static float minBloodAmount;
 
-	2. Incorrect dll files were provided to AssetRipper.
+	public float EdgeSharpness = 1f;
 
-		Any of the following could cause this:
-			* Il2CppInterop assemblies
-			* Deobfuscated assemblies
-			* Older assemblies (compared to when the bundle was built)
-			* Newer assemblies (compared to when the bundle was built)
+	public float minAlpha;
 
-		Note: Although assembly publicizing is bad, it alone cannot cause empty scripts. See: https://github.com/AssetRipper/AssetRipper/issues/653
+	public float maxAlpha = 1f;
 
-	3. Assembly Reconstruction has not been implemented.
+	public float distortion = 0.2f;
 
-		Asset bundles contain a small amount of information about the script content.
-		This information can be used to recover the serializable fields of a script.
+	public bool autoFadeOut = true;
 
-		See: https://github.com/AssetRipper/AssetRipper/issues/655
+	public float autoFadeOutAbsReduc = 0.05f;
 
-	4. This script is unnecessary.
+	public float autoFadeOutRelReduc = 0.5f;
 
-		If this script has no asset or script references, it can be deleted.
-		Be sure to resolve any compile errors before deleting because they can hide references.
+	public float updateSpeed = 20f;
 
-	5. Script Content Level 0
+	private float prevBloodAmount;
 
-		AssetRipper was set to not load any script information.
+	public Texture2D Image;
 
-	6. Cpp2IL failed to decompile Il2Cpp data
+	public Texture2D Normals;
 
-		If this happened, there will be errors in the AssetRipper.log indicating that it happened.
-		This is an upstream problem, and the AssetRipper developer has very little control over it.
-		Please post a GitHub issue at: https://github.com/SamboyCoding/Cpp2IL/issues
+	public Shader Shader;
 
-	7. An incorrect path was provided to AssetRipper.
+	private Material _material;
 
-		This is characterized by "Mixed game structure has been found at" in the AssetRipper.log file.
-		AssetRipper expects games to conform to a normal file structure for Unity games of that platform.
-		An unexpected file structure could cause AssetRipper to not find the required files for script decompilation.
-		Generally, AssetRipper expects users to provide the root folder of the game. For example:
-			* Windows: the folder containing the game's .exe file
-			* Mac: the .app file/folder
-			* Linux: the folder containing the game's executable file
-			* Android: the apk file
-			* iOS: the ipa file
-			* Switch: the folder containing exefs and romfs
+	private void Awake()
+	{
+		_material = new Material(Shader);
+		_material.SetTexture("_BlendTex", Image);
+		_material.SetTexture("_BumpMap", Normals);
+	}
 
-	*/
+	public void Update()
+	{
+		if (autoFadeOut && BloodAmount > 0f)
+		{
+			BloodAmount -= autoFadeOutAbsReduc * Time.deltaTime;
+			BloodAmount *= Mathf.Pow(1f - autoFadeOutRelReduc, Time.deltaTime);
+			BloodAmount = Mathf.Max(BloodAmount, 0f);
+		}
+	}
+
+	private void OnRenderImage(RenderTexture source, RenderTexture destination)
+	{
+		if (!Application.isPlaying)
+		{
+			_material.SetTexture("_BlendTex", Image);
+			_material.SetTexture("_BumpMap", Normals);
+			float num = Mathf.Clamp01(TestingBloodAmount) * (1f - minBloodAmount) + minBloodAmount;
+			num = Mathf.Clamp01(num * (maxAlpha - minAlpha) + minAlpha);
+			num = Mathf.Lerp(prevBloodAmount, num, Mathf.Clamp01(updateSpeed * Time.deltaTime));
+			_material.SetFloat("_BlendAmount", num);
+			prevBloodAmount = num;
+		}
+		else
+		{
+			float num2 = Mathf.Clamp01(BloodAmount) * (1f - minBloodAmount) + minBloodAmount;
+			num2 = Mathf.Clamp01(num2 * (maxAlpha - minAlpha) + minAlpha);
+			num2 = Mathf.Lerp(prevBloodAmount, num2, Mathf.Clamp01(updateSpeed * Time.deltaTime));
+			_material.SetFloat("_BlendAmount", num2);
+			prevBloodAmount = num2;
+		}
+		_material.SetFloat("_EdgeSharpness", EdgeSharpness);
+		_material.SetFloat("_Distortion", distortion);
+		Graphics.Blit(source, destination, _material);
+	}
 }
